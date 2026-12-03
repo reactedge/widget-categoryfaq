@@ -3,7 +3,8 @@ import type {WidgetActivity} from "@reactedge/framework/activity";
 
 export interface WidgetConfig {
     readonly data: {
-        title: string;
+        title?: string | undefined;
+        description?: string | undefined;
         faqs: {
             question: string;
             answer: string;

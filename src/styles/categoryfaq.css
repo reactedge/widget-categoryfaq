@@ -2,6 +2,10 @@
     margin-block: 2rem;
 }
 
+.categoryfaq__description {
+    margin-block: 0 1.5rem;
+}
+
 .categoryfaq__list {
     border-top: 1px solid #d1d5db;
     list-style: none;

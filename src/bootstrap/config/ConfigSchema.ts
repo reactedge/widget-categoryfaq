@@ -7,7 +7,8 @@ const FaqSchema = z.object({
 
 export const WidgetConfigSchema = z.object({
     data: z.object({
-        title: z.string().min(1),
+        title: z.string().min(1).optional(),
+        description: z.string().optional(),
         faqs: z.array(FaqSchema),
     }).strict(),
     settings: z.object({

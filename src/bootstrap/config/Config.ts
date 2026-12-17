@@ -1,20 +1,9 @@
 import {parseBootstrap, parseConfig} from "./ConfigSchema.ts";
 import type {WidgetActivity} from "@reactedge/framework/activity";
 
-export interface WidgetConfig {
-    readonly data: {
-        title?: string | undefined;
-        description?: string | undefined;
-        faqs: {
-            question: string;
-            answer: string;
-        }[];
-    };
+import type {WidgetConfig as ParsedConfig} from "./ConfigSchema.ts";
 
-    readonly settings: {
-        colour: string;
-    };
-}
+export type WidgetConfig = Readonly<ParsedConfig>;
 
 export const WIDGET_ID = 'categoryfaq';
 

@@ -1,5 +1,17 @@
 # @reactedge/categoryfaq
 
+Install with `npm install @reactedge/categoryfaq`. The host supplies React and React DOM.
+
+```tsx
+import { WidgetComponent } from "@reactedge/categoryfaq/ssr";
+```
+
+Pass the contract and the page's questions as bootstrap. Keep hydration disabled where the preview differs from the client. See the exported declarations for the exact props.
+Use the package component for initial HTML and retain the existing client handoff.
+Load `@reactedge/categoryfaq/styles.css` through the host stylesheet pipeline.
+
+## Existing adapter installations
+
 Use with an existing ReactEdge Next.js adapter installation. Next.js supplies
 React and React DOM. The adapter loads the named Widget export. WidgetComponent
 remains available for server rendering.

@@ -1,3 +1,4 @@
+import { WidgetComponent as Preview } from "../dist/npm/ssr.js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import assert from "node:assert/strict";
@@ -10,13 +11,9 @@ const [pack] = JSON.parse(execFileSync(process.execPath, [
   process.env.npm_execpath, "pack", "./dist/npm", "--dry-run", "--json", "--ignore-scripts",
 ], { encoding: "utf8" }));
 assert.deepEqual(pack.files.map(file => file.path).sort(), [
-  "README.md", "index.js", "package.json", "widget-categoryfaq.css",
+  "README.md", "index.js", "package.json", "ssr.d.ts", "ssr.js", "widget-categoryfaq.css",
 ]);
 
-// Smoke-test the server entry, including page bootstrap.
-const page = {
-  contract: { data: { faqs: [] }, settings: { colour: "#1f2937" } },
-  bootstrap: [{ question: "When?", answer: "Monday & Friday" }],
-};
-const html = renderToStaticMarkup(createElement(WidgetComponent, page));
-assert.match(html, /class="reactedge-categoryfaq"/);
+const props = {contract:{data:{faqs:[]},settings:{colour:"#444"}},bootstrap:[{question:"When?",answer:"A & B"}]};
+const html = renderToStaticMarkup(createElement(Preview, props));
+assert.match(html, /A &amp; B/);

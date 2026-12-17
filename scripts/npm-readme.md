@@ -37,6 +37,7 @@ to create the tarball. The source project remains private.
 
 The adapter selects `ssr/categoryfaq/output-<entityId>.json` for each page.
 Keep these files in the store. The client receives the FAQ array as bootstrap.
-The existing server entry does not forward bootstrap to WidgetView, which
-requires a nonempty FAQ array in bootstrap. Static output is an empty wrapper.
-Keep the client mount enabled to display the questions.
+
+## Server rendering
+
+Import `WidgetComponent` from `@reactedge/categoryfaq/ssr` for initial HTML. See `ssr.d.ts` for props. This entry does not mount a React root or load external services. Pass the page questions as bootstrap alongside the contract.

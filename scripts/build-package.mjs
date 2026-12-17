@@ -23,14 +23,27 @@ if (
   throw new Error("CategoryFAQ package assets do not match the release manifest");
 }
 
+// Keep the preview independent of the client entry and browser integrations.
+await build({
+  configFile: false,
+  publicDir: false,
+  build: {
+    outDir: out,
+    emptyOutDir: false,
+    lib: { entry: "src/bootstrap/widget-ssr-component.tsx", formats: ["es"], fileName: () => "ssr.js" },
+    rollupOptions: { external: ["react", "react/jsx-runtime"] },
+  },
+});
+await copyFile("api/ssr.d.ts", out + "/ssr.d.ts");
+
 const metadata = {
   name: "@reactedge/categoryfaq",
   version: pkg.version,
   description: "ReactEdge CategoryFAQ for the Next.js adapter",
   repository: { type: "git", url: "git+https://github.com/reactedge/widget-categoryfaq.git" },
   type: "module",
-  files: ["index.js", "widget-categoryfaq.css"],
-  exports: { ".": "./index.js", "./styles.css": "./widget-categoryfaq.css" },
+  files: ["ssr.js", "ssr.d.ts", "index.js", "widget-categoryfaq.css"],
+  exports: { "./ssr": { types: "./ssr.d.ts", default: "./ssr.js" }, ".": "./index.js", "./styles.css": "./widget-categoryfaq.css" },
   publishConfig: { access: "public" },
   peerDependencies: pkg.peerDependencies,
 };

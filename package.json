@@ -1,7 +1,8 @@
 {
   "name": "widget-categoryfaq",
   "private": true,
-  "version": "0.0.4",
+  "version": "0.0.5",
+  "description": "ReactEdge CategoryFAQ widget",
   "type": "module",
   "scripts": {
     "dev": "vite",

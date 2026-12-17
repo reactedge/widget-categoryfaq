@@ -41,3 +41,7 @@ Keep these files in the store. The client receives the FAQ array as bootstrap.
 ## Server rendering
 
 Import `WidgetComponent` from `@reactedge/categoryfaq/ssr` for initial HTML. See `ssr.d.ts` for props. This entry does not mount a React root or load external services. Pass the page questions as bootstrap alongside the contract.
+
+## Typed imports
+
+Use the named `Widget` export from `@reactedge/categoryfaq` for mounting and `WidgetComponent` from `@reactedge/categoryfaq/ssr` for the preview. Both entries include TypeScript declarations. Build from the platform checkout with the shared npm package preset.

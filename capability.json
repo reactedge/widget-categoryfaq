@@ -1,12 +1,15 @@
 {
   "id": "categoryfaq",
   "widget": "categoryfaq",
-  "description": "Displays expandable FAQ entries configured for the contextual category.",
+  "description": "Display contextual frequently asked questions with expandable answers, an optional heading and a customisable introduction.",
   "useCases": [
-    "Selecting an FAQ question reveals its answer and selecting it again hides the answer",
-    "FAQ questions display without an optional heading or description",
-    "The FAQ includes the configured heading and description with its questions",
-    "An empty question list leaves the FAQ section hidden"
+    "Render the FAQ title using the colour defined in the contract when a title is provided.",
+    "Display the FAQ introduction when provided in the contract.",
+    "Display the questions supplied by the host website in their original order.",
+    "Allow visitors to select a question to reveal its corresponding answer.",
+    "Allow visitors to select an expanded question to hide its answer.",
+    "Allow visitors to expand multiple answers simultaneously.",
+    "Hide the entire FAQ section when no questions are supplied."
   ],
   "signals": {
     "consumes": [],

@@ -1,4 +1,4 @@
-import {expect, test} from "@playwright/test";
+import {expect, test, type Locator, type Page} from "@playwright/test";
 
 const questions = [
     {question: "Which size should I choose?", answer: "Compare your measurements with the size guide."},
@@ -6,38 +6,54 @@ const questions = [
 ];
 const start = "/?reactedge_debug=eager";
 
-test("expands and collapses the first answer", async ({page}) => {
+async function openFaq(page: Page): Promise<Locator> {
     await page.goto(start);
-    const item = page.locator("categoryfaq-widget .categoryfaq__item").first();
-    const answer = item.locator(".categoryfaq__answer");
-    await expect(item.locator("summary")).toBeVisible();
-    await expect(answer).toBeHidden();
-    await item.locator("summary").click();
-    await expect(answer).toBeVisible();
-    await expect(answer).toHaveText(/\S/);
-    await item.locator("summary").click();
-    await expect(answer).toBeHidden();
-});
+    const widget = page.locator("categoryfaq-widget").first();
+    await expect(widget).toBeVisible();
+    return widget;
+}
 
-test.describe("FAQ bootstrap and optional copy", () => {
+test.describe("FAQ with questions", () => {
+    let widget: Locator;
+
     test.beforeEach(async ({page}, info) => {
-        test.skip(info.project.name !== "local", "Requires local bootstrap data");
-        await page.route("**/data.json", route => route.fulfill({json: questions}));
+        if (info.project.name === "local") {
+            await page.route("**/data.json", route => route.fulfill({json: questions}));
+        }
+        widget = await openFaq(page);
     });
 
-    test("renders the questions without optional copy", async ({page}) => {
-        await page.goto(start);
-        const widget = page.locator("categoryfaq-widget");
+    test("expands and collapses the first answer", async () => {
+        const item = widget.locator(".categoryfaq__item").first();
+        const answer = item.locator(".categoryfaq__answer");
+        await expect(item.locator("summary")).toBeVisible();
+        await expect(answer).toBeHidden();
+        await item.locator("summary").click();
+        await expect(answer).toBeVisible();
+        await expect(answer).toHaveText(/\S/);
+        await item.locator("summary").click();
+        await expect(answer).toBeHidden();
+    });
+
+    test("renders the questions without optional copy", async () => {
+        test.skip(test.info().project.name !== "local", "Requires local bootstrap data");
         await expect(widget.locator("summary")).toHaveText(questions.map(item => item.question));
         await expect(widget.getByRole("heading")).toHaveCount(0);
         await expect(widget.locator("[data-categoryfaq-description]")).toHaveCount(0);
+    });
+});
+
+test.describe("Custom FAQ fixtures", () => {
+    test.beforeEach(async () => {
+        test.skip(test.info().project.name !== "local", "Requires local bootstrap data");
     });
 
     test("uses the supplied title and description", async ({page}) => {
         const data = {title: "Frequently asked questions", description: "Sizing and care", faqs: []};
         await page.route("**/default.json", route => route.fulfill({json: {data, settings: {colour: "#123456"}}}));
-        await page.goto(start);
-        const region = page.getByRole("region", {name: data.title});
+        await page.route("**/data.json", route => route.fulfill({json: questions}));
+        const widget = await openFaq(page);
+        const region = widget.getByRole("region", {name: data.title});
         await expect(region.getByRole("heading")).toHaveText(data.title);
         await expect(region.locator("[data-categoryfaq-description]")).toHaveText(data.description);
         await expect(region.locator("summary")).toHaveCount(questions.length);
@@ -46,7 +62,8 @@ test.describe("FAQ bootstrap and optional copy", () => {
     test("renders nothing for an empty bootstrap", async ({page}) => {
         await page.route("**/data.json", route => route.fulfill({json: []}));
         await page.goto(start);
-        await expect(page.locator("categoryfaq-widget .reactedge-categoryfaq")).toBeAttached();
-        await expect(page.locator("categoryfaq-widget .categoryfaq")).toHaveCount(0);
+        const widget = page.locator("categoryfaq-widget");
+        await expect(widget.locator(".reactedge-categoryfaq")).toBeAttached();
+        await expect(widget.locator(".categoryfaq")).toHaveCount(0);
     });
 });

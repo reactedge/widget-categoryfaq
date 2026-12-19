@@ -2,6 +2,12 @@
   "id": "categoryfaq",
   "widget": "categoryfaq",
   "description": "Displays expandable FAQ entries configured for the contextual category.",
+  "useCases": [
+    "Selecting an FAQ question reveals its answer and selecting it again hides the answer",
+    "FAQ questions display without an optional heading or description",
+    "The FAQ displays its configured heading and description above the questions",
+    "An empty question list leaves the FAQ section hidden"
+  ],
   "signals": {
     "consumes": [],
     "emits": []

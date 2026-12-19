@@ -23,7 +23,7 @@ test.describe("FAQ with questions", () => {
         widget = await openFaq(page);
     });
 
-    test("expands and collapses the first answer", async () => {
+    test("Selecting an FAQ question reveals its answer and selecting it again hides the answer", async () => {
         const item = widget.locator(".categoryfaq__item").first();
         const answer = item.locator(".categoryfaq__answer");
         await expect(item.locator("summary")).toBeVisible();
@@ -35,7 +35,7 @@ test.describe("FAQ with questions", () => {
         await expect(answer).toBeHidden();
     });
 
-    test("renders the questions without optional copy", async () => {
+    test("FAQ questions display without an optional heading or description", async () => {
         test.skip(test.info().project.name !== "local", "Requires local bootstrap data");
         await expect(widget.locator("summary")).toHaveText(questions.map(item => item.question));
         await expect(widget.getByRole("heading")).toHaveCount(0);
@@ -48,7 +48,7 @@ test.describe("Custom FAQ fixtures", () => {
         test.skip(test.info().project.name !== "local", "Requires local bootstrap data");
     });
 
-    test("uses the supplied title and description", async ({page}) => {
+    test("The FAQ displays its configured heading and description above the questions", async ({page}) => {
         const data = {title: "Frequently asked questions", description: "Sizing and care", faqs: []};
         await page.route("**/default.json", route => route.fulfill({json: {data, settings: {colour: "#123456"}}}));
         await page.route("**/data.json", route => route.fulfill({json: questions}));
@@ -59,7 +59,7 @@ test.describe("Custom FAQ fixtures", () => {
         await expect(region.locator("summary")).toHaveCount(questions.length);
     });
 
-    test("renders nothing for an empty bootstrap", async ({page}) => {
+    test("An empty question list leaves the FAQ section hidden", async ({page}) => {
         await page.route("**/data.json", route => route.fulfill({json: []}));
         await page.goto(start);
         const widget = page.locator("categoryfaq-widget");

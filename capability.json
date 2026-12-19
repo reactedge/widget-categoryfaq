@@ -5,7 +5,7 @@
   "useCases": [
     "Selecting an FAQ question reveals its answer and selecting it again hides the answer",
     "FAQ questions display without an optional heading or description",
-    "The FAQ displays its configured heading and description above the questions",
+    "The FAQ includes the configured heading and description with its questions",
     "An empty question list leaves the FAQ section hidden"
   ],
   "signals": {

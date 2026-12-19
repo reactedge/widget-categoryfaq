@@ -48,7 +48,7 @@ test.describe("Custom FAQ fixtures", () => {
         test.skip(test.info().project.name !== "local", "Requires local bootstrap data");
     });
 
-    test("The FAQ displays its configured heading and description above the questions", async ({page}) => {
+    test("The FAQ includes the configured heading and description with its questions", async ({page}) => {
         const data = {title: "Frequently asked questions", description: "Sizing and care", faqs: []};
         await page.route("**/default.json", route => route.fulfill({json: {data, settings: {colour: "#123456"}}}));
         await page.route("**/data.json", route => route.fulfill({json: questions}));

@@ -1,4 +1,4 @@
-import {readWidgetConfig} from "../config/Config.ts";
+import {readPreviewConfig, resolveFaqs} from "../config/Config.ts";
 import {WidgetCategoryFaq} from "../../components/WidgetCategoryFaq.tsx";
 
 type Props = {
@@ -7,7 +7,7 @@ type Props = {
 };
 
 export const WidgetView = ({ contract, bootstrap }: Props) => {
-    const config = readWidgetConfig(contract, bootstrap);
+    const config = resolveFaqs(readPreviewConfig(contract), bootstrap);
 
     if (!config) return null;
 

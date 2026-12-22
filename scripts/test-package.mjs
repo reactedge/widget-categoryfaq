@@ -13,3 +13,16 @@ const props = {contract:{data:{faqs:[]},settings:{colour:"#444"}},bootstrap:[{qu
 const html = renderToStaticMarkup(createElement(Preview, props));
 assert.match(html, /A &amp; B/);
 assert.ok(html.includes(`reactedge-${id}`));
+
+const contract = {
+  ...props.contract,
+  data: {title: "Advice", faqs: [{question: "Which size?", answer: "Check the size guide."}]},
+};
+for (const Component of [WidgetComponent, Preview]) {
+  const render = options => renderToStaticMarkup(createElement(Component, {contract, ...options}));
+  assert.match(render(), /Which size\?/);
+  const hosted = render({bootstrap: props.bootstrap});
+  assert.match(hosted, /A &amp; B/);
+  assert.doesNotMatch(hosted, /Which size\?/);
+  assert.doesNotMatch(render({bootstrap: []}), /<section|Advice|Which size\?/);
+}
